@@ -1,0 +1,351 @@
+.page-menu {
+  white-space: nowrap;
+}
+.page-access {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: auto;
+  font-size: 0.91rem;
+  color: #43525b;
+}
+.page-access[hidden] {
+  display: none;
+}
+.pages-dialog {
+  box-sizing: border-box;
+  width: min(39rem, calc(100% - 3rem));
+  max-height: min(46rem, calc(100dvh - 3rem));
+  margin: auto;
+  padding: 0;
+  background: #fbfbf8;
+  color: #202c36;
+  border: 1px solid #c3ceca;
+  border-radius: 12px;
+  box-shadow: 0 18px 65px #182c3838;
+}
+.pages-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.pages-dialog::backdrop {
+  background: #192b3970;
+}
+.pages-dialog header,
+.pages-dialog footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.45rem;
+}
+.pages-dialog header {
+  border-bottom: 1px solid #d6ddda;
+}
+.pages-dialog h2 {
+  font-size: 1.65rem;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.pages-dialog .page-lede {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: #56656c;
+}
+.pages-dialog form {
+  margin: 1.05rem 1.45rem 0;
+}
+.pages-dialog label {
+  display: grid;
+  gap: 0.36rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.pages-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  font: inherit;
+}
+/* One search field: the magnifier says what it does, so the label is for assistive technology. */
+.pages-dialog .page-find {
+  position: relative;
+  display: block;
+}
+.pages-dialog .page-find-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.pages-dialog .page-find::before,
+.pages-dialog .page-find::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  pointer-events: none;
+}
+.pages-dialog .page-find::before {
+  left: 0.9rem;
+  width: 0.62rem;
+  height: 0.62rem;
+  border: 1.6px solid #6b7a81;
+  border-radius: 50%;
+  translate: 0 -62%;
+}
+.pages-dialog .page-find::after {
+  left: 1.45rem;
+  width: 0.36rem;
+  height: 1.6px;
+  background: #6b7a81;
+  rotate: 45deg;
+  translate: 0 0.22rem;
+}
+.pages-dialog .page-find input {
+  padding: 0.68rem 0.85rem 0.68rem 2.3rem;
+  border: 1px solid #c3cec9;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.95rem;
+}
+.pages-dialog .page-find input:focus,
+.pages-dialog .page-find input:focus-visible {
+  border-color: #2f4aa0;
+  outline: 2px solid #2f4aa055;
+  outline-offset: 1px;
+  box-shadow: none;
+}
+.page-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.2rem 0.9rem;
+  margin: 0.8rem 1.45rem 0.3rem;
+  padding: 0.7rem 0.6rem 0.75rem 0.9rem;
+  border: 1px solid #dde5e1;
+  border-radius: 8px;
+  background: #f0f4f2;
+}
+.page-now-label {
+  grid-column: 1 / -1;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #5b6a71;
+}
+.page-now-text {
+  min-width: 0;
+}
+.page-now strong,
+.page-now code,
+.page-now small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.page-now strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #1f2d37;
+}
+.page-now code {
+  margin-top: 0.1rem;
+  font-size: 0.76rem;
+  color: #5a6870;
+}
+.page-now small {
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  color: #5a6870;
+}
+.page-results {
+  overflow: auto;
+  min-height: 5.5rem;
+  padding: 0 1.45rem 0.9rem;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c4cec9 transparent;
+}
+.page-results section + section {
+  margin-top: 0.35rem;
+}
+/* Group labels stay pinned while their rows scroll, so the list always says what it shows. */
+.page-results h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.95rem 0 0.4rem;
+  background: #fbfbf8;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #5b6a71;
+}
+.page-results ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.page-results li {
+  border-bottom: 1px solid #e4e9e5;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.page-results .page-choice,
+.page-results .page-template {
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.62rem 0.55rem 0.62rem 0.5rem;
+  border-radius: 6px;
+  font: inherit;
+}
+.page-results .page-choice:hover {
+  background: #edf1ee;
+}
+.page-results .page-choice > span:last-child,
+.page-template small {
+  font-size: 0.8rem;
+  color: #53656b;
+}
+/* The words stay for screen readers; sighted people see a chevron or a Current badge. */
+.page-results .page-choice > span.page-state {
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.3rem;
+  font-size: 0;
+  border-right: 1.6px solid #8a979d;
+  border-bottom: 1.6px solid #8a979d;
+  rotate: -45deg;
+  transition:
+    translate 0.15s,
+    border-color 0.15s;
+}
+.page-results .page-choice:hover > span.page-state:not(.page-here) {
+  border-color: #2f4aa0;
+  translate: 2px 0;
+}
+.page-results .page-choice > span.page-state.page-here {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.16rem 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  rotate: none;
+  background: #e1ebe6;
+  color: #2a6650;
+  font-size: 0.72rem;
+  font-weight: 640;
+}
+.page-results strong,
+.page-results code {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.page-results strong {
+  font-size: 0.95rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  color: #1f2d37;
+}
+.page-results code {
+  margin-top: 0.1rem;
+  font-size: 0.76rem;
+  color: #5a6870;
+}
+.page-source {
+  font-size: 0.82rem;
+}
+.page-results .page-source,
+.page-now .page-source {
+  flex: none;
+  padding: 0.3rem 0.55rem;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #34508a;
+}
+.page-results .page-source:hover,
+.page-now .page-source:hover {
+  background: #e3e9ef;
+  text-decoration: underline;
+}
+.pages-dialog footer {
+  border-top: 1px solid #d6ddda;
+  font-size: 0.85rem;
+  color: #526069;
+}
+.page-session {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: auto;
+}
+.pages-dialog footer[hidden],
+.page-message:empty {
+  display: none;
+}
+.page-message {
+  margin: 0.5rem 1.45rem;
+  font-size: 0.88rem;
+}
+.preview-tools {
+  flex-wrap: wrap;
+}
+.session-launch {
+  white-space: nowrap;
+}
+.page-access-row:has(.page-access:not([hidden])) {
+  padding: 0.55rem 1rem;
+  background: #eef2f0;
+  border-block: 1px solid #d7dfdb;
+}
+.pages-dialog .page-guide {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.pages-dialog .page-guide:hover {
+  text-decoration: underline;
+}
+.pages-dialog a.quiet {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid #b4c1c1;
+  border-radius: 5px;
+  text-decoration: none;
+  color: #29384b;
+  font-weight: 600;
+  background: #fff;
+}
+.pages-dialog a[aria-disabled='true'],
+.page-access a[aria-disabled='true'] {
+  color: #617078;
+  text-decoration: none;
+}
+.app-frame iframe.session-dock {
+  height: clamp(9rem, 22vh, 15rem);
+  min-height: 9rem;
+  flex: none;
+}

@@ -1,0 +1,152 @@
+{
+  "name": "tracecode-workbench",
+  "version": "0.1.0",
+  "description": "See which code ran behind any feature of a running application, and hand that evidence to a coding assistant.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/BardiaAhmadkhan/TraceCode#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BardiaAhmadkhan/TraceCode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/BardiaAhmadkhan/TraceCode/issues"
+  },
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "bin": {
+    "tracecode": "./bin/tracecode.js"
+  },
+  "exports": {
+    "./node": {
+      "types": "./sdk/node.d.ts",
+      "default": "./sdk/node.js"
+    },
+    "./browser": {
+      "types": "./sdk/browser.d.ts",
+      "default": "./sdk/browser.js"
+    },
+    "./vite": {
+      "types": "./sdk/vite.d.ts",
+      "default": "./sdk/vite.js"
+    },
+    "./jsx": {
+      "types": "./sdk/jsx.d.ts",
+      "default": "./sdk/jsx.js"
+    }
+  },
+  "files": [
+    "bin",
+    "lib",
+    "sdk",
+    "web",
+    "examples",
+    "docs",
+    "desktop",
+    "TraceCode.cmd",
+    "LICENSE",
+    "README.md",
+    "NOTICE",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "desktop": "node desktop/commands.mjs start",
+    "build:desktop": "node desktop/commands.mjs build",
+    "test:desktop": "node test/desktop-smoke.js",
+    "assess:auth": "node test/assess-auth-security.js",
+    "assess:security": "node test/assess-source-security.js",
+    "assess:retrieval": "node test/assess-retrieval.js",
+    "assess:actions": "node test/assess-assistant-actions.js",
+    "assess:terminal-flow": "node test/terminal-portability.mjs",
+    "assess:terminal": "node test/assess-terminal.js",
+    "test:terminal-runtime": "node test/terminal-runtime.js",
+    "test:inspection-runtime": "node test/inspection-runtime.js",
+    "test:chat": "node test/chat-clients.js",
+    "test:providers": "node test/provider-handoff.js",
+    "test:version-engine": "node test/version-engine.js",
+    "bench:selection": "node test/bench-selection.js",
+    "dist:installer": "node desktop/installer/build.mjs",
+    "dist:desktop": "node desktop/commands.mjs dist",
+    "start": "node bin/tracecode.js studio",
+    "demo": "node bin/tracecode.js demo",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser-smoke.js",
+    "test:project-pages": "node test/project-pages-browser.mjs",
+    "test:page-sandbox": "node test/page-sandbox-runtime.mjs",
+    "test:studio": "node test/studio-browser.js",
+    "test:intelligence-runtimes": "node test/intelligence-runtimes.js",
+    "test:project-opening": "node test/project-opening-runtime.mjs",
+    "test:image-entries": "node test/image-entry-runtime.mjs",
+    "test:compose-workspace": "node test/compose-workspace-runtime.mjs",
+    "test:service-topology": "node test/service-topology-runtime.mjs",
+    "test:launch-reasoning": "node test/launch-platforms.mjs",
+    "test:runtimes": "node test/studio-runtimes.js",
+    "test:package": "node test/pack-smoke.js",
+    "bench": "node test/benchmark.js",
+    "assess": "node test/assess-investigations.js",
+    "format:check": "prettier --check bin lib sdk web examples test",
+    "typecheck": "tsc --noEmit --strict --target ES2022 --module NodeNext --moduleResolution NodeNext test/types.ts",
+    "check": "npm run format:check && npm run typecheck && npm test",
+    "test:surfaces": "node test/runtime-surfaces.js",
+    "test:desktop-cleanup": "node test/desktop-cleanup.js",
+    "assess:elapsed": "node test/assess-elapsed.js",
+    "assess:workers": "node test/assess-workers.js",
+    "assess:sequences": "node test/assess-selection-history.js",
+    "assess:refactors": "node test/assess-refactors.js",
+    "assess:engine": "node test/assess-engine.js",
+    "test:engine-runtime": "node test/engine-runtime.js",
+    "assess:connections": "node test/assess-connections.js",
+    "assess:reasoning": "node test/assess-reasoning.js"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "2.17.0",
+    "@electric-sql/pglite": "0.6.0",
+    "@jridgewell/trace-mapping": "0.3.31",
+    "@lezer/python": "1.1.19",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "diff": "9.0.0",
+    "elkjs": "0.12.1",
+    "fast-xml-parser": "5.12.1",
+    "magic-string": "1.4.5",
+    "parse5": "8.1.1",
+    "postcss": "8.5.33",
+    "preact": "10.29.8",
+    "semver": "7.8.6",
+    "smol-toml": "1.9.1",
+    "sql.js": "1.17.0",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.301.2",
+    "@opentelemetry/exporter-trace-otlp-proto": "0.301.2",
+    "@opentelemetry/resources": "3.1.1",
+    "@opentelemetry/sdk-trace": "3.1.1",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.1",
+    "prettier": "3.10.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.8"
+  },
+  "optionalDependencies": {
+    "node-pty": "1.1.0"
+  },
+  "keywords": [
+    "opentelemetry",
+    "tracing",
+    "source-maps",
+    "developer-tools",
+    "observability",
+    "mcp",
+    "coding-assistant",
+    "codex",
+    "claude-code",
+    "desktop"
+  ]
+}

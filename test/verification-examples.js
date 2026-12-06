@@ -1,0 +1,18 @@
+export const orbitCheck = [
+  "const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');",
+  "const first = fs.readFileSync('original.js', 'utf8'), second = fs.readFileSync('game.js', 'utf8');",
+  'function sample(code) {',
+  '  let advance; const readings=[], points=[], label={textContent:""};',
+  '  let ox=0,oy=0;',
+  '  const pen={setTransform(){ox=0;oy=0;},save(){},restore(){},translate(x,y){ox+=x;oy+=y;},setLineDash(){},moveTo(){},lineTo(){},fillText(){},createRadialGradient(){return {addColorStop(){}};},clearRect(){},beginPath(){},ellipse(){},stroke(){},fill(){},arc(x,y,r){if(r===7)points.push([x+ox,y+oy]);}};',
+  '  const canvas={width:1080,height:490,getContext(){return pen;}}, btn={addEventListener(type,fn){if(type==="click") advance=fn;}};',
+  '  const instrument={querySelector(id){return id==="canvas"||id==="#orbit-chart"?canvas:id==="#advance"||id==="[data-orbit-advance]"?btn:label;}};',
+  '  const document={querySelector(id){return id==="[data-orbit-game]"?instrument:instrument.querySelector(id);}};',
+  '  vm.runInNewContext(code,{document});',
+  '  for(let i=0;i<24;i++){advance();readings.push(label.textContent);}',
+  '  return {readings,points};',
+  '}',
+  'const a=sample(first), b=sample(second);assert.deepEqual(a,b);assert.equal(a.points.length,25);',
+  'for(let i=0;i<24;i++){const step=i+1, point=a.points[step], bearing=(step%12)*30,angle=bearing*Math.PI/180;assert.equal(a.readings[i],"Bearing "+bearing+"°");assert.ok(Math.abs(point[0]-270-142*Math.cos(angle))<0.001);assert.ok(Math.abs(point[1]-122-79*Math.sin(angle))<0.001);}',
+  'console.log(a.readings.length+" matching advances, "+a.points.length+" matching probe positions.");',
+].join('\n');

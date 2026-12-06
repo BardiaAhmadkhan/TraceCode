@@ -1,0 +1,37 @@
+name: Verify TraceCode
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run assess
+      - run: npx playwright-core install chromium --with-deps
+        if: runner.os == 'Linux'
+      - run: npx playwright-core install chromium
+        if: runner.os == 'Windows'
+      - run: npm run test:browser
+      - run: npm run test:studio
+        env:
+          TRACECODE_TEST_ENGINE: ${{ runner.os == 'Linux' && '1' || '0' }}
+      - name: Verify service discovery and cross-service tracing
+        if: runner.os == 'Linux'
+        run: npm run test:runtimes -- listener vite compose
+      - run: npm run test:package
+      - name: Build the native Windows host
+        if: runner.os == 'Windows'
+        run: npm run build:desktop
+      - name: Exercise the native coding desk
+        if: runner.os == 'Windows'
+        run: npm run test:desktop

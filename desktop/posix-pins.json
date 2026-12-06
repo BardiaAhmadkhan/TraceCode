@@ -1,0 +1,22 @@
+{
+  "electron": "45.5.0",
+  "node": "24.12.0",
+  "targets": {
+    "darwin-arm64": {
+      "electron": "00d345b061064de7e6e2c02bec7ffa1adb7ef488fe4b673bd8ad3e059a182245",
+      "node": "4db2a7842267d4d99e35284289b241c43465b08a28ece4fcb6a9460ce7e4c68c"
+    },
+    "darwin-x64": {
+      "electron": "9ce4b0e25ce95e743b2d8f04ebfbfd76027060ff8b47829de22334fbdbdd4cc4",
+      "node": "1e4d54f706e0a3613d6415ffe2ccdfd4095d3483971dbbaa4ff909fac5fc211c"
+    },
+    "linux-x64": {
+      "electron": "36b44cd0c3d355ee74557bea2353e4539f96e1a09733a52a052bd093134a6142",
+      "node": "bdebee276e58d0ef5448f3d5ac12c67daa963dd5e0a9bb621a53d1cefbc852fd"
+    },
+    "linux-arm64": {
+      "electron": "f2bd21b4167dbf0d27968347127afa6703161fdb513b1f3c61da5de9289cac0a",
+      "node": "a06d42807fb500f7459e5f3fa6cb431447352826ee6f07e14adfeec58a1b3210"
+    }
+  }
+}

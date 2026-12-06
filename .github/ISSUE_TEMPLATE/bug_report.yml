@@ -1,0 +1,48 @@
+name: Bug report
+description: Something in TraceCode does not work as described.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe what you saw and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the steps, starting from opening TraceCode or running a command. A minimal project or trace helps.
+      placeholder: |
+        1. Open the Parcel counter sample
+        2. Click Reserve parcel
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TraceCode version
+      description: Shown by `tracecode --version` or in Setup.
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows x64
+        - macOS Apple silicon
+        - macOS Intel
+        - Linux x64
+        - Linux ARM64
+        - Source checkout (npm start)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Logs, screenshots and assistant client
+      description: Include the assistant client and version if the problem involves the Coding desk. Remove credentials and private source first.

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>TraceCode · Execution workbench</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="font" href="/fonts/barlow-condensed.woff2" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to execution</a>
+    <header class="mast">
+      <a class="brand" href="/" aria-label="TraceCode home"><img src="/mark.svg" alt="" />TraceCode</a>
+      <nav id="views" aria-label="Trace views"></nav>
+      <div class="mast-tools">
+        <span id="connection" class="connection" role="status"
+          ><span class="connection-long">Connecting</span
+          ><span class="connection-short">Connecting</span></span
+        ><button
+          id="archive-toggle"
+          class="archive-trigger"
+          aria-label="Trace archive"
+          aria-expanded="false"
+          aria-controls="archive-dialog"
+        >
+          <span class="trigger-long">Trace archive</span><span class="trigger-short">Archive</span>
+        </button>
+      </div>
+    </header>
+    <dialog id="archive-dialog" class="archive" aria-labelledby="archive-title">
+      <div class="archive-shell">
+        <div class="section-head">
+          <h2 id="archive-title">Trace archive</h2>
+          <div class="archive-actions">
+            <button
+              class="icon-button"
+              id="refresh"
+              aria-label="Refresh archive"
+              title="Refresh archive"
+            ></button
+            ><button
+              class="icon-button"
+              id="archive-close"
+              aria-label="Close archive"
+              title="Close archive"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <div id="archive-items">
+          <div class="field">
+            <label for="feature-filter">Feature</label
+            ><select id="feature-filter">
+              <option value="">All features</option>
+            </select>
+          </div>
+          <div class="archive-scroll">
+            <details class="symptom-search">
+              <summary>Find an operation <span id="search-state"></span></summary>
+              <form id="symptom-form">
+                <label class="field">Service<input name="service" maxlength="200" /></label>
+                <div class="field">
+                  <label for="symptom-status">Span status</label>
+                  <select name="status" id="symptom-status">
+                    <option value="">Any status</option>
+                    <option value="error">Error</option>
+                    <option value="ok">OK</option>
+                    <option value="unset">Unset</option>
+                  </select>
+                </div>
+                <label class="field"
+                  >HTTP response code<input
+                    name="httpStatus"
+                    type="number"
+                    min="100"
+                    max="599"
+                    placeholder="e.g. 503"
+                /></label>
+                <label class="field"
+                  >Error type<input name="errorType" maxlength="128" placeholder="e.g. TimeoutError"
+                /></label>
+                <label class="field trace-id-field"
+                  >Trace ID<input
+                    name="traceId"
+                    maxlength="32"
+                    pattern="[A-Fa-f0-9]{32}"
+                    autocomplete="off"
+                    spellcheck="false"
+                /></label>
+                <div class="search-actions">
+                  <button class="primary" type="submit">Find matches</button
+                  ><button class="compact" type="reset">Clear search</button>
+                </div>
+              </form>
+            </details>
+            <p id="search-feedback" role="status"></p>
+            <div id="trace-list"></div>
+            <div class="pager" id="pager"></div>
+          </div>
+          <a class="demo-link" href="/demo" id="demo-link" hidden
+            >Open instrumented sample <span aria-hidden="true">↗</span></a
+          >
+          <a class="demo-link" id="studio-link" href="/studio"
+            >Open project folder <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </div>
+    </dialog>
+    <main id="main" tabindex="-1">
+      <div id="intro" class="intro"></div>
+      <section id="panel" aria-label="Analysis"></section>
+    </main>
+    <div id="notice" class="notice" role="status"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
