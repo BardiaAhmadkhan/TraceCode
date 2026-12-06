@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE depots(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE customers(id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE routes(id INTEGER PRIMARY KEY, depot_id INTEGER NOT NULL REFERENCES depots(id), destination TEXT NOT NULL);
+CREATE TABLE parcels(id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES customers(id), route_id INTEGER REFERENCES routes(id), weight_kg REAL NOT NULL);
+CREATE TABLE scans(parcel_id INTEGER REFERENCES parcels(id), sequence INTEGER, event TEXT NOT NULL, PRIMARY KEY(parcel_id,sequence));
+INSERT INTO depots VALUES (1,'Harbour depot'),(2,'West station');
+INSERT INTO customers VALUES (1,'Northline Press'),(2,'Field Office');
+INSERT INTO routes VALUES (1,1,'Victoria'),(2,2,'Kamloops');
+INSERT INTO parcels VALUES (101,1,1,2.4),(102,2,2,1.1);
+INSERT INTO scans VALUES (101,1,'Received'),(101,2,'Sorted'),(102,1,'Received');

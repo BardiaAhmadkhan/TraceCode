@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parcel counter</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #e4eade;
+        color: #203a30;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        padding: clamp(22px, 6vw, 60px);
+      }
+      main {
+        max-width: 600px;
+        margin: auto;
+        border-top: 3px solid #234e40;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+        font: 600 12px monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      h1 {
+        font:
+          500 clamp(40px, 7vw, 80px)/0.98 Georgia,
+          serif;
+        letter-spacing: -0.06em;
+        margin: 28px 0;
+      }
+      p {
+        max-width: 34ch;
+      }
+      button {
+        background: #234b3d;
+        color: white;
+        border: 0;
+        padding: 13px 21px;
+        border-radius: 2px;
+        font: 600 15px system-ui;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid #99520b;
+        outline-offset: 3px;
+      }
+      footer {
+        padding: 14px 0;
+        border-top: 1px solid #899d8e;
+        margin-top: 32px;
+        font: 13px monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header><span>Parcel office</span><span>Dispatch desk</span></header>
+      <h1>Parcel counter</h1>
+      <p>Reserve a collection number for the next parcel leaving the depot.</p>
+      <button id="reserve" data-tracecode-feature="parcel.reserve">Reserve parcel</button>
+      <footer id="status" role="status">Ready for collection</footer>
+    </main>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>

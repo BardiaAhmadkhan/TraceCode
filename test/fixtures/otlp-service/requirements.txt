@@ -1,0 +1,2 @@
+Flask==3.1.2
+opentelemetry-proto==1.39.0

@@ -1,0 +1,19 @@
+TraceCode
+Copyright 2026 The TraceCode Authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party components distributed under their own licenses:
+
+- Barlow Condensed, Instrument Sans and IBM Plex Mono fonts (web/fonts),
+  SIL Open Font License 1.1. See web/fonts/README.md and the license files beside each font.
+- three.js r128 (lib/studio/vendor/three-r128), MIT License.
+  See lib/studio/vendor/three-r128/LICENSE.txt.
+
+Desktop packages additionally bundle:
+
+- The Node.js runtime, MIT License and the third-party licenses listed in runtime/LICENSE.txt.
+- The Microsoft Edge WebView2 SDK on Windows. See WebView2-LICENSE.txt and WebView2-NOTICE.txt.
+- Electron on macOS and Linux, MIT License, with the Chromium licenses it includes.
+
+npm dependencies are installed under their own licenses as recorded in package-lock.json.

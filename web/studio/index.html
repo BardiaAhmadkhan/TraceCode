@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Project Studio · TraceCode</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/studio/studio.css" />
+    <link rel="stylesheet" href="/studio/source-library.css" />
+    <link rel="stylesheet" href="/studio/desktop-setup.css" />
+    <link rel="stylesheet" href="/studio/pages.css" />
+    <link rel="stylesheet" href="/studio/entry-inspector.css" />
+    <script type="module" src="/studio/orbit-game.js"></script>
+  </head>
+  <body class="project-studio">
+    <a class="skip" href="#workspace">Skip to project</a>
+    <header class="studio-mast">
+      <div class="mast-brand">
+        <button class="brand" id="studio-home" type="button" aria-label="TraceCode projects">
+          <img src="/mark.svg" alt="" /><span>TraceCode</span>
+        </button>
+        <span class="studio-edition">Project Studio</span>
+      </div>
+      <div class="project-identity" id="project-identity" hidden>
+        <span class="project-icon" data-icon="folder"></span>
+        <div>
+          <h1 id="project-name"></h1>
+          <p id="file-count"></p>
+        </div>
+      </div>
+      <button
+        class="find-trigger"
+        id="find-trigger"
+        aria-label="Find in project"
+        aria-haspopup="dialog"
+        hidden
+      >
+        <span data-icon="search"></span><span class="utility-label">Find in project</span
+        ><kbd>Ctrl K</kbd>
+      </button>
+      <div class="studio-nav" id="project-nav" hidden>
+        <nav aria-label="Project views">
+          <button data-tab="work">
+            <span data-icon="preview"></span><span class="nav-name">Application</span>
+          </button>
+          <button data-tab="files">
+            <span data-icon="file"></span><span class="nav-name">Source files</span>
+          </button>
+          <button data-tab="coding" hidden>
+            <span data-icon="desk"></span><span class="nav-name">Coding desk</span>
+          </button>
+          <button data-tab="changes" hidden>
+            <span data-icon="compare"></span><span class="nav-name">Changes</span>
+          </button>
+        </nav>
+      </div>
+      <div class="mast-utilities">
+        <button id="change" class="rail-action" hidden>
+          <span data-icon="folder"></span><span class="utility-label">Change folder</span>
+        </button>
+        <button id="close-project" class="rail-action" hidden>Close project</button>
+        <button id="open-setup" class="rail-action" hidden>
+          <span data-icon="sliders"></span><span class="utility-label">Setup</span>
+        </button>
+        <button id="accounts" class="rail-action" hidden>
+          <span data-icon="terminal"></span><span class="utility-label">Assistants</span>
+        </button>
+      </div>
+    </header>
+    <dialog id="setup-dialog" aria-labelledby="setup-title" aria-describedby="setup-summary">
+      <header class="setup-mast">
+        <img src="/mark.svg" alt="" /><strong>TraceCode Setup</strong
+        ><span class="setup-platform"></span
+        ><button class="setup-close" type="button" aria-label="Close setup">×</button>
+      </header>
+      <div class="setup-content">
+        <h2 id="setup-title" tabindex="-1">Set up your workspace.</h2>
+        <p id="setup-summary" class="setup-description">Checking the tools on this computer.</p>
+        <ul aria-label="Workspace tools"></ul>
+        <div class="setup-progress">
+          <span class="setup-status" role="status">Checking your computer</span
+          ><button class="text-act setup-recheck" hidden>Check again</button>
+        </div>
+        <p class="setup-notice" role="status" hidden></p>
+      </div>
+      <footer class="setup-actions">
+        <button class="text-act setup-secondary">Set up later</button
+        ><button class="primary setup-primary" disabled>Checking…</button>
+      </footer>
+    </dialog>
+    <main id="workspace" tabindex="-1">
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <section id="welcome" class="welcome" inert aria-busy="true">
+        <div class="welcome-feature">
+          <div class="welcome-intro">
+            <h1>Open a project<span>.</span></h1>
+            <p>Open your project folder to run the app and explore the code behind it.</p>
+            <div class="open-actions">
+              <button class="primary" id="pick">
+                <span data-icon="folder"></span>Open project folder
+              </button>
+              <button class="text-act" id="path-toggle" aria-expanded="false" aria-controls="path-form">
+                Enter a path
+              </button>
+            </div>
+            <form id="path-form" hidden>
+              <label for="folder-path">Project folder</label>
+              <div>
+                <input id="folder-path" autocomplete="off" spellcheck="false" required /><button
+                  class="quiet"
+                >
+                  Open folder
+                </button>
+              </div>
+            </form>
+            <div id="opening-notice" role="status" aria-live="polite"></div>
+            <section id="recent-projects" hidden aria-labelledby="recent-title">
+              <h2 id="recent-title">Recent projects</h2>
+              <ul id="recent-project-list"></ul>
+            </section>
+          </div>
+          <section class="orbit-example" data-orbit-game aria-labelledby="orbit-name">
+            <div class="orbit-head">
+              <div>
+                <p>Playable example</p>
+                <h2 id="orbit-name">Orbital survey</h2>
+              </div>
+              <output id="reading" aria-live="polite">Bearing 0°</output>
+            </div>
+            <canvas
+              id="orbit-chart"
+              width="1080"
+              height="490"
+              aria-label="Orbital probe position"
+            ></canvas>
+            <div class="orbit-controls">
+              <button class="orbit-step" type="button" id="advance">
+                <span data-icon="refresh"></span>Advance orbit
+              </button>
+              <button
+                type="button"
+                data-example="orbit"
+                aria-label="Explore sample project Orbital survey"
+              >
+                Explore sample<span data-icon="next"></span>
+              </button>
+            </div>
+          </section>
+        </div>
+        <section class="example-list" aria-labelledby="examples-title">
+          <h2 id="examples-title">Sample projects</h2>
+          <div class="example-grid">
+            <button data-example="parcel-counter">
+              <span class="sample-icon" data-icon="route"></span
+              ><span
+                ><strong>Parcel counter</strong
+                ><small>Follow a click from the page to the database.</small></span
+              ><span data-icon="next"></span>
+            </button>
+            <button data-example="warehouse">
+              <span class="sample-icon" data-icon="map"></span
+              ><span
+                ><strong>Warehouse schema</strong
+                ><small>See how the tables in a database connect.</small></span
+              ><span data-icon="next"></span>
+            </button>
+            <button data-example="native">
+              <span class="sample-icon" data-icon="terminal"></span
+              ><span
+                ><strong>Dispatch manifest</strong
+                ><small>Run a small program and read what it prints.</small></span
+              ><span data-icon="next"></span>
+            </button>
+          </div>
+        </section>
+      </section>
+      <section id="project" hidden>
+        <div class="project-head">
+          <div class="workspace-crumb" aria-hidden="true">
+            <span data-icon="folder"></span><span id="crumb-project"></span><i>/</i
+            ><strong id="crumb-view"></strong>
+          </div>
+          <div class="runtime-toolbar">
+            <button
+              type="button"
+              class="text-act"
+              id="source-check-alert"
+              aria-haspopup="dialog"
+              hidden
+            ></button>
+            <button
+              type="button"
+              class="text-act"
+              id="switch-application"
+              aria-haspopup="dialog"
+              hidden
+            >
+              Switch application
+            </button>
+            <button type="button" class="text-act" id="retry-capture" hidden>Retry update</button>
+            <button type="button" id="run-state" aria-label="Project status" aria-haspopup="dialog">
+              <span id="run-state-label" role="status" aria-live="polite"></span>
+            </button>
+          </div>
+        </div>
+        <section id="draft-recording" hidden aria-label="Record evidence for your request">
+          <div>
+            <strong id="recording-title">Recording workflow</strong>
+            <p id="recording-message" tabindex="-1" role="status"></p>
+          </div>
+          <div>
+            <button id="attach-recording" class="primary" disabled>Attach recording</button
+            ><button id="save-workflow" class="quiet" hidden>Save and keep browsing</button>
+            <button id="return-draft" class="quiet">Return to draft</button>
+          </div>
+          <details id="workflow-list" hidden>
+            <summary>Recorded steps</summary>
+            <ol id="workflow-steps"></ol>
+          </details>
+        </section>
+        <section id="check-note" hidden aria-label="Feature check"></section>
+        <section id="work" aria-label="Project workspace"></section>
+        <section id="changes" hidden aria-label="Working changes"></section>
+        <dialog id="application-dialog" aria-label="Switch application">
+          <button type="button" id="close-applications" class="quiet">Close</button>
+          <div id="application-options"></div>
+        </dialog>
+        <dialog id="run-details" class="run-dialog" aria-labelledby="run-details-title">
+          <header>
+            <h2 id="run-details-title">Run details</h2>
+            <button id="close-run-details" class="quiet">Close details</button>
+          </header>
+          <div class="runtime-choice" hidden>
+            <label for="target">Application</label
+            ><select id="target"></select>
+          </div>
+          <div id="plan"></div>
+          <button class="text-act" type="button" id="source-check-open" aria-haspopup="dialog" hidden>
+            View security report
+          </button>
+        </dialog>
+        <section id="files" hidden aria-label="Source files"></section>
+      </section>
+      <section id="coding" hidden aria-label="Coding desk">
+        <header class="desk-head chat-head">
+          <div><h2 id="desk-title">Conversation</h2></div>
+          <div class="open-actions">
+            <button class="text-act" id="account-projects" type="button" hidden>
+              Back to open project
+            </button>
+          </div>
+        </header>
+        <div id="connection-home">
+          <section id="connection-panel" aria-label="Assistant connections">
+            <h3>Connect a coding assistant</h3>
+            <p>Use your existing account. Each assistant handles its own sign-in and permissions.</p>
+            <div id="connection-list"></div>
+            <button id="connection-open" class="primary">Open a project folder</button>
+          </section>
+        </div>
+        <section class="conversation-workspace" id="chat-home" aria-label="Project conversation" hidden>
+          <header class="conversation-bar">
+            <button id="chat-provider" class="chat-provider" type="button" aria-haspopup="dialog">
+              <span class="chat-provider-label">Assistant</span
+              ><strong id="chat-provider-name">Codex</strong
+              ><span aria-hidden="true" class="chat-chevron">⌄</span>
+            </button>
+            <div class="conversation-tools">
+              <button type="button" class="chat-model" id="send-settings" aria-haspopup="dialog">
+                <span data-icon="sliders"></span><span id="send-summary">Model and reasoning</span>
+              </button>
+              <button
+                class="chat-model"
+                id="open-history"
+                type="button"
+                aria-haspopup="dialog"
+                aria-controls="history-dialog"
+                hidden
+              >
+                <span data-icon="archive"></span>Recent requests
+              </button>
+            </div>
+          </header>
+          <div class="chat-scroll" id="chat-scroll" role="region" tabindex="0" aria-label="Messages">
+            <div class="chat-measure">
+              <div class="chat-empty" id="chat-empty">
+                <h3>What would you like<br />to work on?</h3>
+                <p id="chat-empty-hint">Ask a question or describe a change to this project.</p>
+              </div>
+              <div id="chat-log" role="log" aria-label="Conversation messages" aria-live="off"></div>
+            </div>
+          </div>
+          <div class="chat-dock">
+            <p id="chat-active-window" role="status" hidden></p>
+            <form id="task-form" class="conversation-composer">
+              <div id="adjustment-row" hidden>
+                <span id="adjustment-title"></span
+                ><button type="button" id="clear-adjustment" class="text-act">Start fresh</button>
+              </div>
+              <div id="chat-selection-line" hidden>
+                <span data-icon="location"></span
+                ><button class="chat-scope-name" id="selection-title" type="button">
+                  Selected item</button
+                ><button
+                  class="chat-clear"
+                  id="clear-context"
+                  type="button"
+                  aria-label="Remove selection"
+                >
+                  ×
+                </button>
+              </div>
+              <ul id="draft-attachments" aria-label="Attached to this request" hidden></ul>
+              <div id="reference-row" hidden>
+                <button id="view-reference" type="button" aria-label="View attached image">
+                  <img id="reference-thumb" alt="" /></button
+                ><span id="reference-name"></span
+                ><button type="button" class="text-act" id="remove-reference">Remove image</button>
+              </div>
+              <label class="sr-only" for="task">Message</label
+              ><textarea
+                id="task"
+                aria-label="Message"
+                rows="2"
+                maxlength="8000"
+                placeholder="Message your assistant…"
+              ></textarea>
+              <div id="wording-choice" role="group" aria-labelledby="wording-question" hidden>
+                <span id="wording-question"></span>
+                <div id="wording-options"></div>
+              </div>
+              <div id="outcome-row" hidden>
+                <label for="outcome" id="outcome-prompt"
+                  >What should be different when this works?</label
+                ><textarea
+                  rows="2"
+                  maxlength="700"
+                  id="outcome"
+                  placeholder="Describe the result you would accept."
+                ></textarea>
+              </div>
+              <div class="chat-compose-tools">
+                <button
+                  id="chat-add"
+                  type="button"
+                  class="chat-add"
+                  popovertarget="chat-add-menu"
+                  aria-label="Add to message"
+                >
+                  <span aria-hidden="true">+</span> Add
+                </button>
+                <div class="chat-delivery">
+                  <span id="chat-key">Enter to send</span
+                  ><button class="quiet" type="button" id="chat-stop" hidden>Stop reply</button
+                  ><button
+                    class="primary chat-send"
+                    id="start-task"
+                    type="submit"
+                    aria-describedby="chat-key"
+                    disabled
+                  >
+                    Send <span aria-hidden="true">↑</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <p id="desk-message" role="status" aria-live="polite"></p>
+          </div>
+          <span class="sr-only" id="chat-announcement" role="status"></span>
+        </section>
+        <div id="chat-add-menu" popover="auto" class="chat-add-menu">
+          <button type="button" id="add-reference">
+            <span data-icon="image"></span>Attach an image
+          </button>
+          <button type="button" id="choose-context">
+            <span data-icon="location"></span>Choose in preview
+          </button>
+          <button type="button" id="add-project-files">
+            <span data-icon="folder"></span>Attach project files
+          </button>
+          <button type="button" id="add-workflow">
+            <span data-icon="wave"></span>Record a workflow
+          </button>
+          <button type="button" id="desk-recordings">
+            <span data-icon="archive"></span>Recorded workflows
+          </button>
+          <hr class="chat-menu-rule" />
+          <button type="button" id="add-outcome" aria-controls="outcome-row" aria-expanded="false">
+            <span data-icon="check"></span>Add a success check
+          </button>
+          <button type="button" id="chat-context-details">
+            <span data-icon="layers"></span>Request details
+          </button>
+        </div>
+        <input type="file" accept="image/png,image/jpeg,image/webp" id="reference-file" hidden />
+        <dialog id="chat-options" class="desk-dialog chat-options" aria-labelledby="chat-options-title">
+          <header>
+            <h2 id="chat-options-title">Assistant settings</h2>
+            <button type="button" id="chat-close-options" class="quiet">Done</button>
+          </header>
+          <label for="client">Assistant</label>
+          <div class="client-row">
+            <select id="client">
+              <option value="codex">Codex</option>
+              <option value="claude">Claude Code</option></select
+            ><button class="quiet" id="sign-in">Sign in</button>
+          </div>
+          <div class="client-meta">
+            <span id="client-state"></span><button id="refresh-clients" class="text-act">Refresh</button
+            ><button type="button" class="text-act" id="manage-accounts">Manage accounts</button>
+          </div>
+          <a id="client-install" hidden target="_blank" rel="noopener">Install client ↗</a>
+          <details class="desk-options" id="call-options">
+            <summary>Model and reasoning</summary>
+            <fieldset id="call-fields">
+              <legend class="sr-only">Model and reasoning</legend>
+              <label for="call-model">Model</label
+              ><select id="call-model"></select>
+              <label id="custom-model-label" hidden
+                >Model ID<input id="custom-model" maxlength="120" autocomplete="off" spellcheck="false"
+              /></label>
+              <label for="call-effort">Reasoning effort</label
+              ><select id="call-effort" aria-describedby="effort-hint"></select>
+              <p id="effort-hint"></p>
+              <p id="saved-permission" hidden></p>
+              <div class="option-actions">
+                <button class="text-act" id="save-call-defaults" type="button">Save as defaults</button
+                ><button class="text-act" id="reset-call-defaults" type="button">
+                  Restore client defaults
+                </button>
+              </div>
+            </fieldset>
+            <p id="locked-settings" hidden>
+              Continue with the open client’s settings, or start a new session to change them here.
+            </p>
+          </details>
+        </dialog>
+        <dialog
+          id="chat-context-dialog"
+          class="desk-dialog chat-context-dialog"
+          aria-labelledby="chat-context-title"
+        >
+          <header>
+            <h2 id="chat-context-title">Request details</h2>
+            <button class="quiet" type="button" id="chat-close-context">Done</button>
+          </header>
+          <details id="checkout-location" hidden>
+            <summary id="checkout-path"></summary>
+            <code id="checkout-full"></code>
+          </details>
+          <section id="selection-summary">
+            <span id="selection-metrics"></span>
+            <button id="edit-preview-item" type="button" class="text-act" hidden>
+              Edit in preview
+            </button>
+            <ul id="chosen-items" hidden aria-label="Selected items"></ul>
+          </section>
+          <section id="guide-panel" aria-labelledby="intent-title" hidden>
+            <h3 id="intent-title">Project evidence</h3>
+            <p id="intent-detail"></p>
+            <div id="brief-evidence" role="group" aria-label="Evidence for this request"></div>
+            <p id="brief-state" role="status"></p>
+          </section>
+          <nav class="desk-tabs" aria-label="Source details">
+            <button data-desk="packet">Selected source</button
+            ><button data-desk="editor" disabled>Working file</button>
+          </nav>
+          <section id="desk-packet" aria-label="Selected evidence">
+            <div id="packet-body"></div>
+          </section>
+          <section id="desk-editor" aria-label="Working file" hidden>
+            <div class="editor-toolbar">
+              <strong id="editor-name"></strong><button class="quiet" id="compare-file">Compare</button
+              ><button class="primary" id="save-file" disabled>Save</button>
+            </div>
+            <label class="sr-only" for="working-text">Working source</label
+            ><textarea id="working-text" wrap="off" spellcheck="false"></textarea>
+            <pre id="file-diff" tabindex="0" aria-label="Source difference" hidden></pre>
+          </section>
+          <button type="button" id="preview-task" class="quiet">Preview request</button>
+          <section id="request-preview" hidden aria-label="Prepared request">
+            <div class="packet-head">
+              <h3>Prepared request</h3>
+              <div class="option-actions">
+                <button class="text-act" type="button" id="copy-request">Copy request</button
+                ><button class="text-act" type="button" id="close-request">Close preview</button>
+              </div>
+            </div>
+            <p id="request-size"></p>
+            <pre id="request-text" tabindex="0"></pre>
+          </section>
+          <section id="request-ideas" hidden aria-labelledby="ideas-title">
+            <h3 id="ideas-title">Start from this project</h3>
+            <div id="ideas-list"></div>
+          </section>
+          <p id="context-message" role="status"></p>
+        </dialog>
+        <dialog class="desk-dialog" id="chat-login" aria-labelledby="terminal-title">
+          <header>
+            <h2 id="terminal-title">Assistant sign-in</h2>
+            <button id="end-session" type="button" class="quiet">Close sign-in</button>
+          </header>
+          <div id="desk-terminal"><div id="terminal-host"></div></div>
+        </dialog>
+        <dialog
+          id="chat-source-dialog"
+          class="desk-dialog chat-source-dialog"
+          aria-labelledby="chat-source-name"
+          aria-describedby="chat-source-note"
+        >
+          <header>
+            <h2 id="chat-source-name">Source excerpt</h2>
+            <button type="button" class="quiet" id="chat-close-source" autofocus>Close</button>
+          </header>
+          <p id="chat-source-note">This is the source your assistant saw when it wrote the reply.</p>
+          <div id="chat-source-content"></div>
+        </dialog>
+        <dialog
+          id="chat-media-dialog"
+          class="desk-dialog chat-media-dialog"
+          aria-labelledby="chat-media-title"
+        >
+          <header>
+            <h2 id="chat-media-title">Attachment</h2>
+            <button id="chat-close-media" class="quiet">Close</button>
+          </header>
+          <div id="chat-media-content"></div>
+        </dialog>
+      </section>
+    </main>
+    <dialog class="desk-dialog source-checks" id="source-checks" aria-labelledby="source-check-title">
+      <header>
+        <h2 id="source-check-title">Local security checks</h2>
+        <button id="source-check-close" type="button" class="quiet" autofocus>Close</button>
+      </header>
+      <p>TraceCode checks source on this computer as files change. Scanning uses no assistant calls.</p>
+      <p id="source-check-status" role="status"></p>
+      <div id="source-check-list"></div>
+    </dialog>
+    <dialog class="desk-dialog" id="image-dialog" aria-labelledby="image-title">
+      <header>
+        <h2 id="image-title">Reference image</h2>
+        <button type="button" class="quiet" id="close-image">Close image</button>
+      </header>
+      <p id="image-info" role="status"></p>
+      <img id="full-reference" alt="The reference image prepared for the assistant" />
+    </dialog>
+    <dialog class="desk-dialog" id="connections-dialog" aria-label="Assistant connections">
+      <div id="connection-slot"></div>
+      <div class="dialog-actions"><button class="quiet" id="close-connections">Done</button></div>
+    </dialog>
+    <dialog
+      class="desk-dialog"
+      id="history-dialog"
+      aria-labelledby="history-title"
+      aria-describedby="history-description"
+    >
+      <header>
+        <div>
+          <h2 id="history-title">Recent requests</h2>
+          <p id="history-description">Read a past reply or reuse a request in a new draft.</p>
+        </div>
+        <button class="quiet" id="close-history">Close</button>
+      </header>
+      <div class="request-tools" id="history-tools">
+        <label class="request-search" for="history-filter">
+          <span data-icon="search"></span><span class="sr-only">Search requests</span>
+          <input
+            id="history-filter"
+            type="search"
+            placeholder="Search requests"
+            autocomplete="off"
+            autofocus
+          />
+        </label>
+        <span id="history-count" role="status"></span>
+      </div>
+      <div id="history-list"></div>
+    </dialog>
+    <dialog id="recorded-workflows" aria-labelledby="recorded-title">
+      <header>
+        <h2 id="recorded-title" tabindex="-1">Recorded workflows</h2>
+        <button id="recorded-close" class="quiet" type="button">Close</button>
+      </header>
+      <p id="recorded-status" class="sr-only" role="status"></p>
+      <div class="recorded-grid">
+        <nav id="recorded-library" aria-label="Saved recordings">
+          <h3 id="recorded-library-title">Saved recordings</h3>
+          <label id="recorded-filter" hidden
+            ><span class="sr-only">Filter recordings</span
+            ><input
+              id="recorded-search"
+              type="search"
+              placeholder="Find a recording"
+              autocomplete="off"
+          /></label>
+          <ul id="recorded-list" aria-label="Recordings"></ul>
+          <p id="recorded-no-match" class="subtle" hidden>No matching recordings.</p>
+        </nav>
+        <section id="recorded-detail" aria-label="Selected workflow"></section>
+      </div>
+    </dialog>
+    <dialog id="flet-inspector" aria-labelledby="flet-title">
+      <div class="control-sheet">
+        <header>
+          <h2 id="flet-title">Choose a Python control</h2>
+          <button id="flet-close" class="quiet" type="button">Close</button>
+        </header>
+        <p>Choose a button or field to see where it is created and what it calls.</p>
+        <label for="flet-search">Find a control</label
+        ><input id="flet-search" type="search" autocomplete="off" placeholder="Name, handler or file" />
+        <div class="control-summary">
+          <span id="flet-status" role="status"></span
+          ><button id="flet-refresh" type="button" class="text-act">Refresh controls</button>
+        </div>
+        <ul id="flet-results"></ul>
+        <footer>
+          <button id="flet-stay" class="quiet" type="button" hidden>Save and keep browsing</button>
+          <button id="flet-use" class="primary" type="button" hidden>Use controls</button>
+        </footer>
+      </div>
+    </dialog>
+    <dialog id="finder" aria-labelledby="finder-title">
+      <div class="finder-head">
+        <h2 id="finder-title">Find a file or view</h2>
+        <button type="button" id="finder-close" class="icon-only" aria-label="Close finder">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+      <div class="finder-field">
+        <span data-icon="search"></span
+        ><input
+          id="finder-query"
+          type="search"
+          role="combobox"
+          aria-label="Search files and views"
+          aria-autocomplete="list"
+          aria-controls="finder-results"
+          aria-expanded="true"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="File, view, or file:line"
+        />
+      </div>
+      <div id="finder-results" role="listbox" aria-label="Matching files and views"></div>
+      <div class="finder-foot">
+        <span id="finder-count" role="status"></span
+        ><span><kbd>↑</kbd> <kbd>↓</kbd> to move &nbsp; <kbd>Enter</kbd> to open</span>
+      </div>
+    </dialog>
+    <script type="module" src="/studio/studio.js"></script>
+  </body>
+</html>
