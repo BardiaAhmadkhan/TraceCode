@@ -31,15 +31,9 @@ jobs:
         if: runner.os == 'Windows'
       - run: npm run test:browser
       - run: npm run test:studio
-        env:
-          TRACECODE_TEST_ENGINE: ${{ runner.os == 'Linux' && '1' || '0' }}
-      - name: Verify service discovery and cross-service tracing
-        if: runner.os == 'Linux'
-        run: npm run test:runtimes -- listener vite compose
       - run: npm run test:package
+      # The native desktop journey and the container-backed workflows need a desktop
+      # session and a local container engine. Run them locally as described in CONTRIBUTING.md.
       - name: Build the native Windows host
         if: runner.os == 'Windows'
         run: npm run build:desktop
-      - name: Exercise the native coding desk
-        if: runner.os == 'Windows'
-        run: npm run test:desktop
